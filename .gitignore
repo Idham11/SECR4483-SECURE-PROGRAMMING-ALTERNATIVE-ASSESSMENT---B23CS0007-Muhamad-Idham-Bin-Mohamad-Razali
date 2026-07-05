@@ -1,0 +1,22 @@
+# .gitignore - Exclude environment configuration and dependencies from source control
+
+# Application configuration secrets
+.env
+.env.local
+.env.production
+.env.staging
+
+# Composer dependency directory
+/vendor/
+
+# PHPUnit runtime cache and code coverage reports
+.phpunit.result.cache
+/coverage/
+/html/
+/xml/
+
+# OS-generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,589 @@
+--- PAGE 1 ---
+ 
+ 
+                                                                                                                                                     
+ 
+ 
+UNIVERSITI TEKNOLOGI MALAYSIA  
+FINAL EXAMINATION  SEMESTER II, SESSION 2025/2026  
+(ALTERNATIVE ASSESSMENT)  
+ 
+COURSE CODE  :  SECR4483/SCSR4483  
+COURSE NAME  :  SECURE PROGRAMMING  
+SECTION  :  01, 02, 03 & UTMSPACE  
+TIME  :  9.00 AM ( 4 JULY 2026) – 9.00 AM ( 6 JULY 2026)  
+DATE/DAY  :  4 – 6 JULY 2026 (TUESDAY – THURSDAY)  
+VENUES  :  UTM ELEARNING  
+ 
+ 
+INSTRUCTIONS:  
+1. This assessment carries 35% marks for the individual coursework.  
+2. The deliverables  should be submitted via e -learning as follows:  
+a) The complete d ocumentation in PDF with GitHub link and video link  (YouTube Unlisted) 
+on the front page.  
+b) The Turnitin similarity report in PDF.  
+3. This assessment  start at 4 July 2026 (Tuesday ), 9.00AM.  
+4. This assessment end  at 6 July 2026 (Thursday ), 9.00AM . 
+5. Important:  Submit the SECR4483/SCSR4483  Integrity Declaration Form by 4 July 2026 (Tuesday ) 
+9.00AM through UTM eL earning. Failure to submit the signed Integrity Declaration Form will 
+prevent your technical paper submission from being evaluated.  
+Note:  You may get zero (0) for this assessment in the case failure to submit the signed  Integrity 
+Declaration Form and the required deliverables at the specified time above.  Any forms of 
+plagiarisms, cheating and misconduct will cause students to fail this course.  
+ 
+WARNING: Disciplinary action will be taken against students who are found cheating during  the 
+examination (alternative assessment) . 
+ 
+This question paper consists of twenty -one (21) printed pages including this page.  CONFIDENTIAL  
+--- PAGE 2 ---
+                                                                                                                                                    
+2 SECTION A: CASE STUDY  
+ 
+The HealthVault -API Supply Chain Compromise & Legacy Debt Architecture  
+ 
+Corporate Context & Industry Pressures  
+MediChain Solutions Bhd  functions as a primary third -party health -technology vendor 
+that provisions core Application Programming Interface (API) modules to forty -five 
+private healthcare institutions across Malaysia. Its flagship software product,  
+E-MedicVault, operates as a critical component within an Electronic Health Records 
+(EHR) ecosystem. This system orchestrates highly sensitive datasets, including Patient 
+Identifiable Information (PII), chronic illness classification matrices, scheduled narco tic 
+prescription dosages, and biometric/PIN authentication tokens for medical practitioners 
+authorized to release controlled substances (e.g., opioids).  
+ 
+Driven by aggressive market competition from international vendors, MediChain’s 
+executive leadership forced the software engineering team to deploy the Phase 2 ( Beta 
+Infrastructure ) update within a 72 -hour window. Consequently, mandatory secure 
+software development lifecycle procedure s, specifically Static Application Security 
+Testing (SAST) and comprehensive Penetration Testing , were omitted. The system 
+architecture relies on a legacy PHP 8.2 backend tightly integrated with a conventional 
+relational database management system (RDBMS).  
+ 
+Post-Breach Incident Chronology  
+Two weeks post -deployment, a client hospital’s Cyber Emergency Response Team 
+(CERT) detected critical anomalies within the network telemetry:  
+a) Bulk Data Exfiltration : Thousands of unencrypted chronic patient health records 
+were discovered being brokered on illicit dark -web commerce forums.  
+b) Targeted Data Integrity Manipulation : Adversaries successfully compromised 
+patient clinical records, executing arbitrary alterations to drug dosages and 
+threatening to weaponize these unauthorized modifications unless a ransom was 
+paid.  
+--- PAGE 3 ---
+                                                                                                                                                    
+3 c) Authentication Bypass Traversal : Audit logs revealed multiple instances where 
+high-clearance drug dispensations were cryptographically approved by ephemeral, 
+unverified "Physician" accounts utilizing structurally anomalous, randomly 
+generated credential strings during off -peak hours.  
+ 
+As a direct consequence of this systemic security failure, MediChain's Chief Information 
+Officer (CIO) has been suspended, and the corporation faces imminent litigation and 
+catastrophic regulatory fines under the Malaysian Personal Data Protection Act 
+(PDPA)  2010 due to gross negligence in data custody. You have been appointed as the 
+post-incident Lead DevSecOps Engineer to conduct a comprehensive structural audit of 
+the three core source files identified as the primary breach vectors: search.php , 
+auth.php , and crypto_vault.php . 
+ 
+  
+--- PAGE 4 ---
+                                                                                                                                                    
+4 SECTION B: ASSESSMENT QUESTIONS  
+ 
+QUESTION 1 (30 MARKS)  
+Architectural Code Review & Vulnerability Discourse  
+ 
+Note:  Please refer to the Appendix  for vulnerable source code artifacts . 
+ 
+Task Specifications:  
+1. Identify the vulnerabilities present in  search.php , auth.php , and 
+crypto_vault.php . Discuss the lower -level runtime mechanisms that allow 
+SQL Injection , Reflected XSS , Bound Constraint failures (via byte/character 
+mismatch) , and Electronic Codebook (ECB) pattern leakage  to execute 
+successfully.  [15 Marks]  
+ 
+2. Identify  these specific source code defects t hat violated fundamental Secure Coding 
+Principles  (e.g., Separation of Data and Command, Input Validation Boundaries, 
+Cryptographic Primitive Agility ). Describe  how ignoring these principles led to the 
+MediChain data breach within the context of the Malaysian PDPA 2010.  
+ [15 Marks]  
+ 
+Deliverable Requirement:  Document your academic critique comprehensively within 
+Chapter 1  of the final PDF documentation . 
+ 
+  
+--- PAGE 5 ---
+                                                                                                                                                    
+5 QUESTION 2 (30 MARKS)  
+Secure Refactoring Implementation & Exploit -Chain Disruption Matrix  
+ 
+Note:  Please refer to the Appendix  for vulnerable source code artifacts . 
+ 
+1. Structural Dissection & Deconstruction of search.php . Deconstruct the 
+vulnerable architecture of search.php  to isolate its structural failure points.  
+ [10 Marks]  
+You are required to:  
+a) Analyze  how the interpreter's runtime compilation lifecycle processes data -
+plane variables versus command -plane instructions when executing raw input 
+concatenation.  
+b) Contrast  this behavior with the structural memory isolation mechanics 
+achieved when migrating the data access plane to parameterized database 
+abstractions (PHP Data Objects - PDO).  
+c) Dissect  how contextual boundaries shift when raw data transitions into 
+HTML output layout streams, explaining why general sanitization filtering 
+fails compared to context -aware output encoding via 
+htmlspecialchars() . 
+ 
+2. Boundary Characterization & Cryptographic Profiling of auth.php . 
+Investigate the input validation and credential storage mechanisms within 
+auth.php  to diagnose systemic exploitation vectors.  [10 Marks]  
+ 
+You are required to:  
+a) Differentiate  between raw byte -allocation logic and semantic character -
+length boundary checking when processing complex multi -byte character 
+payloads, isolating the exact runtime mechanics that permit truncation or 
+bypass anomalies.  
+b) Critically analyze  the structural and mathematical vulnerabilities of legacy, 
+non-linear hashing functions (MD5) against modern, memory -hard hashing 
+architectures.  
+--- PAGE 6 ---
+                                                                                                                                                    
+6 c) Demonstrate  how migrating to Argon2id  (PASSWORD_ARGON2ID ) alters the 
+system's micro -architectural profile by utilizing memory -hardness and time -
+hardness parameters to mathematically disrupt scale -out parallel processing 
+and offline cracking pipelines.  
+ 
+3. Exploit -Chain Disruption Matrix & Logical Defense . Synthesize your structural 
+refactoring findings into a comprehensive analytical matrix.  [10 Marks]  
+ 
+You are required to:  
+a) Map  a side -by-side Before -vs-After comparative structural framework 
+highlighting the modified code fragments.  
+b) Trace  the logical exploit pathways, providing a rigorous technical defense 
+that explains how your structural code modifications break the exploit 
+delivery chain at the interpreter level.  
+c) Prove  why this new code boundaries mechanistically reject runtime payload 
+exploitation attempts without relying on superficial signature matching.  
+ 
+Deliverable Requirement:  Embed the fully refactored, heavily commented defensive 
+code fragments and your structural exploit -chain disruption matrix within Chapter 2  of 
+the final technical PDF documentation.   
+--- PAGE 7 ---
+                                                                                                                                                    
+7 QUESTION 3 (20 MARKS)  
+Cryptographic Subsystem Analysis, Payload Serialization, & Operational Resilience  
+ 
+Note:  Please refer to the Appendix  for vulnerable source code artifacts . 
+ 
+Task Specifications:  
+1. Cryptographic Vulnerability Dissection & Payload Serialization Analysis . 
+Deconstruct the structural and runtime limitations of the legacy encryption routines 
+in crypto_vault.php . [10 Marks]  
+ 
+You are required to:  
+a) Analyze  how legacy non -authenticated block processing modes (such as 
+ECB) leak underlying data patterns, and contrast  this with the internal 
+mechanics of Authenticated Encryption with Associated Data (AEAD) using 
+AES -256-GCM.  
+b) Investigate  the dependency relationship between initialization vectors and 
+cryptographic degradation, explaining the structural risks of predictable states 
+or IV reuse.  
+c) Dissect  the exact low -level data serialization sequence required to securely 
+pack, transport, and unpack the 12 -byte dynamic IV, the ciphertext payload, 
+and the 16 -byte Authentication Tag across the system pipeline.  
+d) Trace  the interpreter’s execution flow during decryption to demonstrate how 
+an unhandled authentication tag mismatch exception impacts system stability 
+compared to a secure, isolated runtime failure state.  
+ 
+  
+--- PAGE 8 ---
+                                                                                                                                                    
+8 2. Environment Dependency Mapping & Automated Failure Mode Diagnosis . 
+Analyze the systemic configuration abstractions and automated validation 
+frameworks required to ensure cryptographic environment health.  [10 Marks]  
+ 
+You are required to:  
+a) Analyze  the operational dependency graph and configuration boundaries 
+when decoupling hardcoded software secrets into an external runtime 
+environment file ( .env ). 
+b) Trace  the data exposure risks introduced during version control tracking, 
+evaluating how repository exclusion rules ( .gitignore ) structurally alter 
+the application's attack surface.  
+c) Deconstruct  an automated testing suite framework using PHPUnit , mapping 
+out the precise logical verification paths required to assert three explicit 
+runtime states: an untampered cryptographic lifecycle, a tampered ciphertext 
+execution path throwing an AEAD exception, and credential hash integrity 
+matches.  
+d) Differentiate  how the testing infrastructure structurally evaluates a valid, 
+anticipated security exception throw versus an unhandled, catastrophic 
+interpreter crash.  
+ 
+Deliverable Requirement:  Append your complete cryptographic payload structures, 
+serialization stream flow diagrams, .env/.gitignore  dependency maps, and your 
+PHPUnit  automated test assertion logic configurations within Chapter 3  of the final 
+technical PDF documentation.  
+ 
+ 
+  
+--- PAGE 9 ---
+                                                                                                                                                    
+9 QUESTION 4 (10 MARKS)  
+Systemic Vulnerability Correlation, Forensic Documentation, & Architectural Synthesis  
+ 
+Task Specifications:  
+This question evaluates the student's analytical capability to deconstruct a multi -stage 
+security breach and synthesize structural findings into an enterprise -grade technical 
+engineering artifact.  
+ 
+1. Forensic Exploit -Chain Dependency Analysis . Deconstruct the cascading 
+lifecycle of the security breach demonstrated across the prior modules.  [5 Marks]  
+ 
+You are required to:  
+a) Map and correlate  the precise systemic dependency chain of errors, proving 
+how the structural failure in the data access plane (the SQLi exploit analyzed  
+in Question 1) directly serves as the root cause that facilitates full database 
+dumping.  
+b) Analyze  the relational link between that initial data breach and the subsequent 
+compromise of the authentication plane, illustrating how the exposure of 
+weak cryptographic state variables (the MD5 hashes analyzed in Question 2) 
+enabled credential reversal.  
+c) Dissect  the entire attack surface to isolate how a single input -validation flaw 
+cascades to collapse the security boundaries of an entirely separate software 
+module.  
+ 
+2. Structural Synthesis, Typological Coherence, & Technical Clarity . Analyze 
+and structure your technical evidence to ensure maximum analytical clarity and 
+rigorous schematic presentation.  [5 Marks]  
+ 
+You are required to:  
+a) Deconstruct  complex code transitions by implementing analytical split -
+screen comparative tables that map the direct logical divergence between 
+vulnerable legacy segments and your secure refactored code blocks.  
+--- PAGE 10 ---
+                                                                                                                                                    
+10 b) Organize  your technical evidence and runtime anomalies using precise 
+typological charts and timestamped terminal execution captures, 
+demonstrating an analytical flow that clearly binds the payload delivery phase 
+to the exception -trapping verification phase.  
+c) Enforce  rigorous professional engineering vocabulary and flawless structural 
+hierarchy across all chapters, ensuring that the relationships between system 
+metrics, logs, and defense blueprints are immediately scannable.  
+ 
+Deliverable Requirement:  The final submitted engineering artifact must represent a 
+unified, analytically rigorous, and seamlessly formatted technical document that adheres 
+strictly to the mandated enterprise chapter template.  
+  
+--- PAGE 11 ---
+                                                                                                                                                    
+11 QUESTION 5 (10 MARKS)  
+Architectural Defense Synthesis & Live Failure -Mode Analysis Video Presentation  
+ 
+Task Specifications:  
+Produce a high -density, analytical technical presentation video that serves as a multi -
+modal defense justification, identity verification, and anti -plagiarism guardrail.  
+ 
+1. Structural and Temporal Operational Constraints  [2 Marks]  
+a) Temporal Constraint:  The duration of the analytical video presentation 
+must not exceed 180 seconds (3 minutes). Overrunning this constraint 
+indicates a failure to synthesize complex architectural concepts efficiently 
+and will result in structural mark deductions.  
+b) Format Constraints:  The recording must capture the screen environment 
+while maintaining an active webcam stream of the student's face (Picture -in-
+Picture) throughout the entire timeline. Audio and video tracks must remain 
+unspliced to preserve forensic audit integrity.  
+ 
+2. Analytical Milestone Deliverables   [8 Marks]  
+Students must structure their live technical presentation to explicitly address the 
+following C4 -level analytical criteria:  
+a) Core Flaw Diagnosis & Structural Compariso n: Diagnose  and dissect  the 
+root-cause structural flaws within the legacy source files ( search.php  and 
+auth.php ). Rather than merely reading the code, contrast  the vulnerable 
+memory space behavior (e.g., raw concatenation and byte -truncation states) 
+against the isolated runtime environments created by your refactored 
+defensive boundaries.  
+b) Cryptographic Pipeline & Serialization Deconstructio n: Analyze and 
+trace  the execution flow of the upgraded cryptographic architecture in 
+crypto_vault.php . Deconstruct how the runtime engine processes 
+environmental parameters, and analytically explain the exact serialization 
+lifecycle , proving how the system isolates the 12 -byte dynamic IV and 16 -
+byte Authentication Tag from the payload during the decryption lifecycle.  
+--- PAGE 12 ---
+                                                                                                                                                    
+12 c) Live Terminal Execution, Assertions Diagnosis, & Logging Analysis : 
+Execute the automated test suite live within the local command -line terminal 
+interface using ./vendor/bin/phpunit . You are required to critically 
+analyze the terminal output log , mapping how the test runner explicitly 
+traps and validates the simulated payload manipulation to throw an AEAD 
+exception versus a clean cryptographic cycle execution.  
+ 
+Deliverable Requirement:  Embed the active, accessible URL hyperlink (configured as 
+a YouTube Unlisted video) directly onto the title page of the final PDF documentation. 
+The video description must contain exact timestamps matching milestones (a), (b), and 
+(c). 
+ 
+  
+--- PAGE 13 ---
+                                                                                                                                                    
+13 SECTION C: DOCUMENTATION STRUCTURE GUIDELINE S 
+Note:  Documentation template is provided in eLearning.  
+ 
+General Formatting Requirements:  
+1. Typography : Times New Roman, 12pt, 1.5 -line spacing.  
+2. Page Limit : Recommended 15 to 25 pages  (inclusive of source code matrices and 
+terminal log captures).  
+3. Page Numbers and Headers/Footers : Ensure all pages are numbered and clearly 
+labeled.  
+4. Section Headings : Use clear, hierarchical headings (e.g., 1.0, 1.1, 1.2, etc.) that 
+correspond to the Table of Contents.  
+5. Figures and Tables : Number and title all figures and tables. Provide references in -
+text. 
+ 
+Documentation Template Breakdown : 
+1. Front Page  
+2. Chapter 1: Architectural Code Review & Vulnerability Discourse  
+This chapter maps directly to Question 1 . Theoretical and forensic analysis of the 
+security flaws found within the legacy search.php  file. Focus on explaining how 
+data input processing breaks boundaries at the runtime interpreter level.  
+3. Chapter 2: Secure Refactoring Implementation & Exploit -Chain Disruption 
+Matrix  
+This chapter maps directly to Question 2 . Technical report on the code remediation 
+for auth.php  and search.php . You must provide split-screen code comparison 
+tables  that clearly separate the vulnerable legacy code from your secure refactored 
+code blocks. You must also map out how these fixes actively disrupt cascading 
+cross -file attack chains.  
+4. Chapter 3: Cryptographic Subsystem Analysis, Payload Serialization, & 
+Operational Resilience  
+This chapter maps directly to Question 3. Detailed breakdown of the new AES-
+256-GCM encryption subsystem design in crypto_vault.php . This chapter must 
+include a structural data -flow diagram showing how your engine packs, transports, 
+--- PAGE 14 ---
+                                                                                                                                                    
+14 and separates the three core elements: the 12 -byte dynamic IV, the ciphertext, and 
+the 16 -byte Authentication Tag during decryption.  
+5. Chapter 4: Systemic Vulnerability Correlation, Forensic Documentation, & 
+Architectural Synthesis  
+This chapter maps directly to Question 4. The core forensic proof of your system's 
+operational health. It must document the isolation of secret parameters into external 
+.env  files (and .gitignore  rules), the complete PHPUnit  testing suite layout, 
+and live terminal screenshots (captures)  proving that all automated test assertions 
+pass and successfully trap active data manipulation with a green PASSED  flag. 
+6. References  
+Use APA Styles  and must be alphabetically ordered.  
+  
+--- PAGE 15 ---
+                                                                                                                                                    
+15 SECTION D: SUBMISSION GUIDELINE S 
+ 
+1. Submission Logistics & Platform  
+a) Submission Window : All deliverables must be uploaded to UTM eLearning 
+before 9:00AM on 6 July 2026. No late submissions will be entertained.  
+b) Primary Artifact : Students must submit a single PDF document containing 
+the full technical documentation , embedded source code matrices, 
+configuration files, and verification screenshots.  
+c) Secondary Artifact : The code repository must be actively pushed to GitHub, 
+and the presentation video must be accessible via YouTube. Both active 
+hyperlinks must be clearly displayed on the Front Page  of the documentation 
+file. 
+d) The Turnitin Similarity Report:  The official, complete PDF report 
+downloaded directly from Turnitin showing the full breakdown of your 
+similarity index.  
+ 
+2. Academic Integrity & Turnitin Policy  
+a) Similarity Index : The maximum allowable Turnitin Similarity Index is 20%.  
+You can check maximum of three ( 3) submissions before dateline.  Any 
+submission exceeding a 20% similarity index will be flagged for an academic 
+integrity review and may face a  reduction in marks or a zero  (0) mark  for the 
+entire assessment.  
+b) AI-Similarity : Acceptable rate and only lecturer can see the percentag e. 
+Please avoid to use AI -generated for documentation. If the rate is 
+unacceptable, may face a  reduction in marks or a zero  (0) mark for the entire 
+assessment . 
+ 
+  
+--- PAGE 16 ---
+                                                                                                                                                    
+16 3. Naming Convention  
+7. Artifact Type  8. Standardized Naming 
+Template 9. Real -World Example  
+10. Primary 
+Report PDF  11. SECR4483_AA_ Documentation _[Ma
+tricNumber]_[Name].pdf  12. SECR4483_AA_ Documentation _A26
+CS1234_MohdKufaisal .pdf 
+13. Turnitin 
+Report PDF  14. SECR4483_AA_Turnitin_[MatricN
+umber]_[Name].pdf  15. SECR4483_AA_Turnitin_  
+A26CS1234_MohdKufaisal .pdf 
+16. YouTube 
+Video Title  17. SECR4483 SECURE PROGRAMMING 
+ALTERNATIVE ASSESSMENT - 
+[MatricNumber] [Name]  18. SECR4483 SECURE PROGRAMMING 
+ALTERNATIVE ASSESSMENT - 
+A26CS1234 MohdKufaisal  
+ 
+ 
+ 
+  
+--- PAGE 17 ---
+                                                                                                                                                    
+17 APPENDIX  
+Vulnerable Source Code Artifacts  
+ 
+Note:  All of the components are p rovided in eLearning . 
+ 
+The following three legacy PHP files represent the compromised production 
+environment. You are required to review, refactor, and test these files.  
+ 
+Component 1: search.php  
+<?php 
+// search.php  - Patient & Medical Record Search Proxy  
+require_once 'db_config.php';  
+ 
+$keyword = $_GET['keyword'];  
+ 
+// Hidden Flaw A: SQL Injection via raw string concatenation  
+// Note: DB Connection is inadvertently running under high -privilege root 
+access 
+$sql = "SELECT id, name, illness_history FROM patient_records WHERE name LIKE 
+'%" . $keyword . "%'";  
+$result = $conn ->query($sql);  
+ 
+if ($result ->num_rows > 0) {  
+    while($row = $result ->fetch_assoc()) {  
+        // Hidden Flaw B: Reflected Cross -Site Scripting (Context -Agnostic 
+Echo) 
+        echo "<div>Result found for keyword: " . $keyword . "<br>";  
+        echo "Patient: " . $row['name'] . " | History: " . 
+$row['illness_history'] . "</div><hr>";  
+    } 
+} else {  
+    // Hidden Flaw C: Reflected XSS within error tracking loop  
+    echo "No records found for: " . $keyword;  
+} 
+?> 
+  
+--- PAGE 18 ---
+                                                                                                                                                    
+18 Component 2: auth.php  
+<?php 
+// auth.php  - Staff Key Authentication System  
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {  
+    $inputKey = $_POST['auth_key'];  
+     
+    // Hidden Flaw D: Defective Bound Constraint Logic  
+    // Developer relied on byte -length verification rather than character -
+length verification.  
+    // Multi -byte character payloads bypass this control, inducing high -
+concurrency memory exhaustion.  
+    if (strlen($inputKey) > 256) {  
+        die("Fatal Error: Bound overflow detected.");  
+    } 
+ 
+    // Hidden Flaw E: Obsolete Cryptographic Primitive Usage  
+    $stored_hash = "098f6bcd4621d373cade4e832627b4f6"; // MD5 representation 
+of 'test'  
+    if (md5($inputKey) === $stored_hash) {  
+        echo "Access Granted.";  
+    } 
+} 
+?> 
+ 
+  
+--- PAGE 19 ---
+                                                                                                                                                    
+19 Component 3: crypto_vault.php  
+<?php 
+// crypto_vault.php - Patient Medical Records Symmetric Protection  
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {  
+    $medical_payload = $_POST['payload'];  
+     
+    // Hidden Flaw F: Insecure Symmetric Block Cipher Mode (AES -128-ECB leaks 
+ciphertext density patterns)  
+    // Hidden Flaw G: Cryptographic Key Hardcoding  
+    $secret_key = "MedVaultKey123!";  
+     
+    $encrypted = openssl_encrypt($ medical_payload, 'aes -128-ecb', 
+$secret_key);  
+     
+    // THE RUNTIME TRAP: Upgrading to an authenticated AEAD mode (AES -256-
+GCM)  
+    // will trigger an unhandled runtime failure if the developer fails to 
+manually  
+    // handle the 12 -byte IV initialization, bounds, and explicit 
+Authentication Tag binding.  
+     
+    echo json_encode(["status" => "vaulted", "data" => $encrypted]);  
+} 
+?> 
+ 
+  
+--- PAGE 20 ---
+                                                                                                                                                    
+20 Component 4: schema.sql  
+-- =====================================================================  
+-- SECR4483 SECURE PROGRAMMING: ALTERNATIVE ASSESSMENT  
+-- DB SCHEMA & INITIALIZATION SCRIPT: medic_vault_db  
+-- =====================================================================  
+ 
+CREATE DATABASE IF NOT EXISTS `medic_vault_db`  
+CHARACTER SET utf8mb4  
+COLLATE utf8mb4_unicode_ci;  
+ 
+USE `medic_vault_db`;  
+ 
+-- ---------------------------------------------------------------------  
+-- TABLE STRUCTURE FOR: patient_records  
+-- Used by: search.php and crypto_vault.php  
+-- ---------------------------------------------------------------------  
+DROP TABLE IF EXISTS `patient_records`;  
+CREATE TABLE `patient_records` (  
+  `id` INT AUTO_INCREMENT PRIMARY KEY,  
+  `name` VARCHAR(255) NOT NULL,  
+  `illness_history` TEXT NOT NULL,  
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP  
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;  
+ 
+-- ---------------------------------------------------------------------  
+-- TABLE STRUCTURE FOR: staff_credentials  
+-- Used by: auth.php  
+-- ---------------------------------------------------------------------  
+DROP TABLE IF EXISTS `staff_credentials`;  
+CREATE TABLE `staff_credentials` (  
+  `id` INT AUTO_INCREMENT PRIMARY KEY,  
+  `username` VARCHAR(100) NOT NULL UNIQUE,  
+  `auth_key_hash` VARCHAR(255) NOT NULL, -- Legacy MD5 column to be audited  
+  `role` VARCHAR(50) NOT NULL,  
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE 
+CURRENT_TIMESTAMP  
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;  
+--- PAGE 21 ---
+                                                                                                                                                    
+21  
+-- =====================================================================  
+-- SEED DATA: MOCK VULNERABLE PRODUCTION RECORDS  
+-- Do not alter this section. It contains specific patterns needed for  
+-- the cryptographic and injection analysis phases.  
+-- =====================================================================  
+ 
+-- 1. Inserting records with repeating terms to simulate ECB ciphertext 
+density leakage  
+INSERT INTO `patient_records` (`name`, `illness_history`) VALUES  
+('John Doe', 'DIAGNOSIS: Stage -2 Carcinoma. TREATMENT: Chemotherapy cycle 1. 
+STATUS: Critical.'),  
+('Jane Smith', 'DIAGNOSIS: Stage -2 Carcinoma. TREATMENT: Radiation therapy. 
+STATUS: Stable.'),  
+('Robert Thorne', 'DIAGNOSIS: Acute Type -2 Diabetes. TREATMENT: Insulin 
+regimen. STATUS: Managed.'),  
+('Siti Aminah', 'DIAGNOSIS: Acute Type -2 Diabetes. TREATMENT: Metformin 
+regimen. STATUS: Monitored.');  
+ 
+-- 2. Inserting legacy compromised staff credentials  
+-- MD5 hash values for evaluation:  
+-- 'testkey123' -> '28b61c92a6b281f621379b3620f3e589'  
+-- 'doctorsecret' -> '5df62b9f3f4c6e3d2a1a8c5678ef45d1'  
+INSERT INTO `staff_credentials` (`username`, `auth_key_hash`, `role`) VALUES  
+('dr_faizal', '28b61c92a6b281f621379b3620f3e589', 'Consultant Physician'),  
+('dr_sharifah', '5df62b9f3f4c6e3d2a1a8c5678ef45d1', 'Chief Medical 
+Officer');  
+ 
+-- =====================================================================  
+-- END OF SCRIPT  
+-- =====================================================================  
+ 
